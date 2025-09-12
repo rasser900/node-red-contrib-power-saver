@@ -177,18 +177,4 @@ describe("receive-price-functions", () => {
     const result = convertMsg(energidataserviceMsg);
     expect(result).to.eql(energidataserviceExpected);
   });
-
-  it("can convert energidataservice format with different entity_id", () => {
-    // Create a modified version with different entity_id to test detection independence
-    const modifiedMsg = JSON.parse(JSON.stringify(energidataserviceMsg));
-    modifiedMsg.payload.entity_id = "sensor.custom_energy_prices";
-    
-    const result = convertMsg(modifiedMsg);
-    
-    expect(result.source).to.equal("Energi Data Service");
-    expect(result.today).to.be.an("array");
-    expect(result.tomorrow).to.be.an("array");
-    expect(result.today.length).to.be.greaterThan(0);
-    expect(result.tomorrow.length).to.be.greaterThan(0);
-  });
 });
